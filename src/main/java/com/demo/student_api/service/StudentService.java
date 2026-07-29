@@ -26,7 +26,6 @@ public class StudentService {
         return repository.findByName(name);
     }
 
-
     public Student addStudent(Student student) {
         return repository.save(student);
     }
@@ -40,12 +39,10 @@ public class StudentService {
 
     }
 
-
     public String deleteStudent(int id) {
         repository.deleteById(id);
         return "Student deleted successfully";
     }
-
 
     public boolean searchStudent(String name) {
         return repository.existsByName(name);

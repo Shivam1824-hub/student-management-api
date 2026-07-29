@@ -8,10 +8,10 @@ public class Student {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Integer id;
     private String name;
 
-    public Student(int id, String name) {
+    public Student(Integer id, String name) {
         this.id = id;
         this.name = name;
     }

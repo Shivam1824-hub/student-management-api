@@ -46,7 +46,7 @@ public class StudentController {
     }
 
     @GetMapping("/search")
-    public Student searchStudent(@RequestParam String name) {
+    public boolean searchStudent(@RequestParam String name) {
         return studentService.searchStudent(name);
     }
 }

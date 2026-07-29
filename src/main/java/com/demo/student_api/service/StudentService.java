@@ -15,34 +15,40 @@ public class StudentService {
     }
 
     public List<Student> getStudents() {// show all students ??
-        return repository.getStudents();
+        return repository.findAll();
     }
 
     public Student getStudentById(int id) {
-        return repository.getStudentById(id);
+        return repository.findById(id).orElse(null);
     }
 
     public Student getStudentByName(String name) {
-        return repository.getStudentByName(name);
+        return repository.findByName(name);
     }
 
 
     public Student addStudent(Student student) {
-        return repository.addStudent(student);
+        return repository.save(student);
     }
 
     public Student updateStudent(int id, Student updatedStudent) {
-        return repository.updateStudent(id, updatedStudent);
+        Student student = repository.findById(id).orElse(null);
+        if (student == null)
+            return null;
+        student.setName(updatedStudent.getName());
+        return repository.save(student);
+
     }
 
 
     public String deleteStudent(int id) {
-        return repository.deleteStudent(id);
+        repository.deleteById(id);
+        return "Student deleted successfully";
     }
 
 
-    public Student searchStudent(String name) {
-        return repository.searchStudent(name);
+    public boolean searchStudent(String name) {
+        return repository.existsByName(name);
     }
 }
 

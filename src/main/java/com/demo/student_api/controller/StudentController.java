@@ -22,32 +22,32 @@ public class StudentController {
 
     @GetMapping("/{id}")
     public Student getStudentById(@PathVariable int id) {
-        return studentService.getStudentById(id);
+        return studentService.getStudentsById(id);
     }
 
     @GetMapping("/name/{name}")
     public Student getStudentByName(@PathVariable String name) {
-        return studentService.getStudentByName(name);
+        return studentService.getStudentsByName(name);
     }
 
     @PostMapping
     public Student addStudent(@RequestBody Student student) {
-        return studentService.addStudent(student);
+        return studentService.addStudents(student);
     }
 
     @PutMapping("/{id}")
     public Student updateStudent(@PathVariable int id, @RequestBody Student updatedStudent) {
-        return studentService.updateStudent(id, updatedStudent);
+        return studentService.updateStudents(id, updatedStudent);
     }
 
     @DeleteMapping("/{id}")
     public String deleteStudent(@PathVariable int id) {
-        return studentService.deleteStudent(id);
+        return studentService.deleteStudents(id);
     }
 
     @GetMapping("/search")
     public boolean searchStudent(@RequestParam String name) {
-        return studentService.searchStudent(name);
+        return studentService.searchStudents(name);
     }
 }
 

@@ -18,19 +18,19 @@ public class StudentService {
         return repository.findAll();
     }
 
-    public Student getStudentById(int id) {
+    public Student getStudentsById(int id) {
         return repository.findById(id).orElse(null);
     }
 
-    public Student getStudentByName(String name) {
-        return repository.findByName(name);
+    public Student getStudentsByName(String name) {
+        return repository.findAllByName(name);
     }
 
-    public Student addStudent(Student student) {
+    public Student addStudents(Student student) {
         return repository.save(student);
     }
 
-    public Student updateStudent(int id, Student updatedStudent) {
+    public Student updateStudents(int id, Student updatedStudent) {
         Student student = repository.findById(id).orElse(null);
         if (student == null)
             return null;
@@ -39,12 +39,12 @@ public class StudentService {
 
     }
 
-    public String deleteStudent(int id) {
+    public String deleteStudents(int id) {
         repository.deleteById(id);
         return "Student deleted successfully";
     }
 
-    public boolean searchStudent(String name) {
+    public boolean searchStudents(String name) {
         return repository.existsByName(name);
     }
 }

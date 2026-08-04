@@ -41,8 +41,8 @@ public class StudentService {
     }
 
     public String deleteStudents(int id) {
-        Student student = repository.findById(id).orElseThrow(() -> new StudentNotFoundException("Student with id " + id + " not found"));
-        repository.deleteById(student);
+        repository.findById(id).orElseThrow(() -> new StudentNotFoundException("Student with id " + id + " not found"));
+        repository.deleteById(id);
         return "Student deleted successfully";
     }
 

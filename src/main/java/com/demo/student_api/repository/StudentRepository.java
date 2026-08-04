@@ -11,4 +11,5 @@ public interface StudentRepository extends JpaRepository<Student, Integer> {
 
     boolean existsByName(String name);
 
+    void deleteById(Student student);
 }

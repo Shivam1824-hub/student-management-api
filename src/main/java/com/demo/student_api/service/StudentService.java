@@ -1,5 +1,6 @@
 package com.demo.student_api.service;
 
+import com.demo.student_api.exception.StudentNotFoundException;
 import com.demo.student_api.model.Student;
 import com.demo.student_api.repository.StudentRepository;
 import org.springframework.stereotype.Service;
@@ -19,7 +20,7 @@ public class StudentService {
     }
 
     public Student getStudentsById(int id) {
-        return repository.findById(id).orElse(null);
+        return repository.findById(id).orElseThrow(() -> new StudentNotFoundException("Student with id " + id + " not found"));
     }
 
     public Student getStudentsByName(String name) {
@@ -40,7 +41,8 @@ public class StudentService {
     }
 
     public String deleteStudents(int id) {
-        repository.deleteById(id);
+        Student student = repository.findById(id).orElseThrow(() -> new StudentNotFoundException("Student with id " + id + " not found"));
+        repository.deleteById(student);
         return "Student deleted successfully";
     }
 
